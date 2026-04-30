@@ -1,0 +1,84 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define nl cout<<endl;
+#define YN(condition) cout<<(condition?"YES":"NO")
+
+#define ll long long
+#define ld long double
+#define pii pair<int,int>
+#define li __int128
+#define inf 1e17
+#define MOD(a,b) ((a%b)+b)%b
+
+#define ai(n) array<int,n>
+#define vi vector<int>
+#define vll vector<ll>
+#define vb vector<bool>
+#define vc vector<char>
+#define vs vector<string>
+#define vd vector<double>
+#define vpi vector<pair<int,int>>
+#define vvi vector<vector<int>>
+#define vvb vector<vector<bool>>
+#define vvc vector<vector<char>>
+#define mp map<int,int>
+#define pq priority_queue<int>
+//template<typename T>
+//using max_heap = priority_queue<T>;
+//using min_heap = priority_queue<T, vector<T>, greater<T>>;
+
+#define f(i,s,e) for(int i=s;i<e;i++)
+#define fr(i,s,e) for(int i=s;i>=e;i--)
+#define print(vec) for(auto &value: vec) cout<<value<< " ";
+#define input(vec) for(auto &value: vec) cin>>value;
+
+#define pb push_back
+#define all(s) s.begin(), s.end()
+#define sorta(vec) sort(vec.begin(), vec.end())
+#define sortd(vec) sort(vec.begin(), vec.end(), [](int a, int b){return a>b;})
+#define lambdaPair [](pair<int,int> a, pair<int,int> b)
+
+#define fastnuces ios::sync_with_stdio(0);cin.tie(0);cout.tie(0);int t = 1;
+
+int dx[4] = {-1,1,0,0};
+int dy[4] = {0,0,-1,1};
+
+void solve(){
+    int n,m;
+    cin >> n >>m;
+    vvc mat(n, vc(m));
+    vvb mark(n, vb(m, false));
+    f(i,0,n){
+        input(mat[i]);
+    }
+    int ans = 0;
+    function<void(int,int)> dfs = [&](int i, int j){
+        mark[i][j] = true;
+        f(k,0,4){
+            int x = i + dx[k];
+            int y = j + dy[k];
+            if(x >= 0 && x < n && y >= 0 && y < m && mat[x][y] == '.' && !mark[x][y]){
+                dfs(x,y);
+            }
+        }
+    };
+    f(i,0,n){
+        f(j,0,m){
+            if(mat[i][j] == '.' && !mark[i][j]){
+                ans++;
+                dfs(i,j);
+            }
+        }
+    }
+
+    cout << ans;
+}
+int32_t main() {
+    fastnuces;
+    while (t--) {
+        solve();
+        nl
+    }
+    return 0;
+}
